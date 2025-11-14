@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق تعلم الإنجليزية التفاعلي - 350 جملة</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: rgb(15, 23, 42);
+            color: #e2e8f0;
+            line-height: 1.6;
+            direction: rtl;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            color: #60a5fa;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 10px rgba(96, 165, 250, 0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(96, 165, 250, 0.6); }
+        }
+
+        .header p {
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid #3b82f6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Add New Sentence Section */
+        .add-sentence-section {
+            background: rgba(30, 41, 59, 0.9);
+            border: 2px solid #10b981;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .add-sentence-section h2 {
+            color: #10b981;
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .category-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .category-controls select, .category-controls input {
+            flex-grow: 1;
+        }
+
+        .add-category-btn {
+            padding: 12px 18px;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-category-btn:hover {
+            background-color: #059669;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #475569;
+            border-radius: 10px;
+            background-color: rgba(51, 65, 85, 0.8);
+            color: #e2e8f0;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+            background-color: rgba(16, 185, 129, 0.1);
+        }
+
+        .add-btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: block;
+            margin: 0 auto;
+            min-width: 250px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            margin-bottom: 30px;
+        }
+
+        .categories-section h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #334155;
+        }
+
+        .categories-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .category-tab {
+            background: #334155;
+            color: #cbd5e1;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-tab:hover {
+            background: #475569;
+            color: #e2e8f0;
+        }
+        
+        .category-tab.active {
+            background: #60a5fa;
+            color: #0f172a;
+            border-color: #93c5fd;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.4);
+        }
+
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Card Styles */
+        .sentence-card {
+            background: rgba(30, 41, 59, 0.95);
+            border: 2px solid #475569;
+            border-radius: 20px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            min-height: 220px;
+            transform-style: preserve-3d;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .sentence-card:hover {
+            border-color: #60a5fa;
+            box-shadow: 0 12px 40px rgba(96, 165, 250, 0.25);
+            transform: translateY(-8px);
+        }
+
+        .sentence-card.flipped {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: #10b981;
+            box-shadow: 0 12px 40px rgba(16, 185, 129, 0.2);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .card-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .flip-btn, .delete-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            box-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+        }
+        
+        .flip-btn:hover {
+            background: #7c3aed;
+            transform: scale(1.1) rotate(180deg);
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: scale(1.1);
+        }
+
+        /* Card Content */
+        .card-front {
+            min-height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-back {
+            min-height: 170px;
+            display: none;
+        }
+
+        .sentence-card.flipped .card-front {
+            display: none;
+        }
+
+        .sentence-card.flipped .card-back {
+            display: block;
+        }
+
+        .english-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin: 60px 0 20px 0;
+            direction: ltr;
+            text-align: left;
+            line-height: 1.5;
+            padding: 15px;
+            background: rgba(96, 165, 250, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #60a5fa;
+            transition: visibility 0.2s;
+        }
+
+        .arabic-text {
+            font-size: 20px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            padding: 15px;
+            background: rgba(203, 213, 225, 0.1);
+            border-radius: 10px;
+            border-right: 4px solid #cbd5e1;
+            text-align: center;
+        }
+
+        /* Media Section */
+        .media-section {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .media-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        
+        .player-wrapper {
+            flex-grow: 1;
+        }
+        
+        .player-placeholder {
+            color: #94a3b8;
+            font-style: italic;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .media-controls-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .media-controls-stack .control-btn {
+            width: 45px;
+            height: 45px;
+            font-size: 20px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .repeat-btn.playing {
+            background: #ef4444 !important;
+        }
+        
+        .repeat-btn.playing:hover {
+            background: #dc2626 !important;
+        }
+
+        .control-btn, .file-label {
+            background: #475569;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .control-btn:hover, .file-label:hover {
+            background: #60a5fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-label {
+            background: #059669 !important;
+        }
+
+        .upload-label:hover {
+            background: #047857 !important;
+        }
+
+        /* Media Players */
+        .audio-player, .video-player {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .video-player {
+            max-height: 200px;
+            background-color: #000;
+        }
+
+        /* Writing Exercise */
+        .writing-exercise {
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        .writing-exercise h3 {
+            color: #10b981;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .exercise-sentence {
+            background: rgba(16, 185, 129, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #10b981;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .writing-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #10b981;
+            border-radius: 10px;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #e2e8f0;
+            font-size: 16px;
+            margin-bottom: 20px;
+            direction: ltr;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .writing-input:focus {
+            outline: none;
+            border-color: #34d399;
+            box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+            background-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .check-btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .check-btn:hover {
+            background: linear-gradient(45deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .attempts-info {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #fbbf24;
+            background: rgba(251, 191, 36, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #fbbf24;
+            font-size: 16px;
+        }
+
+        /* Messages */
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 2px solid #10b981;
+        }
+
+        .error-message {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 2px solid #ef4444;
+        }
+
+        .warning-message {
+            background-color: rgba(251, 191, 36, 0.2);
+            color: #f59e0b;
+            border: 2px solid #f59e0b;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(71, 85, 105, 0.3);
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #10b981, #34d399);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            border: 2px dashed #475569;
+        }
+
+        .empty-state h3 {
+            font-size: 1.8rem;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .english-text {
+                font-size: 18px;
+                margin-top: 50px;
+            }
+            
+            .arabic-text {
+                font-size: 16px;
+            }
+
+            .sentence-card {
+                min-height: 200px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sentence-card {
+                padding: 15px;
+                min-height: 180px;
+            }
+            
+            .card-number {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+                top: 15px;
+                left: 15px;
+            }
+
+            .card-actions {
+                top: 15px;
+                right: 15px;
+            }
+            
+            .flip-btn, .delete-btn {
+                padding: 8px 12px;
+                font-size: 14px;
+            }
+            
+            .english-text {
+                font-size: 16px;
+                margin-top: 45px;
+                padding: 12px;
+            }
+
+            .arabic-text {
+                font-size: 15px;
+                padding: 12px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .add-sentence-section {
+                padding: 20px;
+            }
+            
+            .category-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(96, 165, 250, 0.3);
+            border-radius: 50%;
+            border-top-color: #60a5fa;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 10000;
+            animation: slideInRight 0.3s ease-out;
+            max-width: 300px;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.success { background: linear-gradient(45deg, #10b981, #059669); }
+        .toast.error { background: linear-gradient(45deg, #ef4444, #dc2626); }
+        .toast.warning { background: linear-gradient(45deg, #f59e0b, #d97706); }
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 تطبيق تعلم الإنجليزية التفاعلي</h1>
+        <p>350 جملة مع التكرار والممارسة التفاعلية</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span id="totalSentences">0</span> جملة متاحة
+            </div>
+            <div class="stat-item">
+                <span id="completedSentences">0</span> جملة مكتملة
+            </div>
+            <div class="stat-item">
+                <span id="totalAttempts">0</span> محاولة إجمالية
+            </div>
+            <div class="stat-item">
+                <span id="totalErrors">0</span> خطأ إجمالي
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="add-sentence-section">
+            <h2>➕ إضافة جملة جديدة</h2>
+            <form id="addSentenceForm">
+                <div class="form-group">
+                    <label for="newEnglish">الجملة بالإنجليزية:</label>
+                    <input type="text" id="newEnglish" placeholder="أدخل الجملة بالإنجليزية..." required>
+                </div>
+                <div class="form-group">
+                    <label for="newArabic">الترجمة العربية:</label>
+                    <textarea id="newArabic" rows="3" placeholder="أدخل الترجمة العربية..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="sentenceCategory">اختر أو أضف قسمًا:</label>
+                    <div class="category-controls">
+                        <select id="sentenceCategory"></select>
+                        <input type="text" id="newCategoryName" placeholder="اسم القسم الجديد...">
+                        <button type="button" id="addCategoryBtn" class="add-category-btn" title="إضافة قسم جديد">+</button>
+                    </div>
+                </div>
+                <button type="submit" class="add-btn">إضافة الجملة</button>
+            </form>
+        </div>
+
+        <div class="categories-section">
+            <h2>الأقسام</h2>
+            <div id="categoriesTabs" class="categories-tabs"></div>
+        </div>
+
+        <div class="cards-grid" id="cardsContainer">
+        </div>
+    </div>
+
+    <script>
+        // Default sentences (will only be used if no data is in localStorage)
+        const initialSentences = [
+            {id: 1, english: "Follow me, the view is great.", arabic: "اتبعني، المنظر رائع."},
+            {id: 2, english: "I am running late.", arabic: "أنا متأخر."},
+            {id: 3, english: "I'm full.", arabic: "أنا شبعت."},
+            {id: 4, english: "Let me see.", arabic: "دعني أرى."},
+            {id: 5, english: "Excuse me sir, that's true.", arabic: "عفواً سيدي، هذا صحيح."},
+            {id: 6, english: "Is it true or false?", arabic: "هل هذا صحيح أم خطأ؟"},
+            {id: 7, english: "He is on his way.", arabic: "هو في طريقه."},
+            {id: 8, english: "Do it right.", arabic: "افعلها بشكل صحيح."},
+            {id: 9, english: "You did fairly well.", arabic: "لقد أديتَ بشكل جيد."},
+            {id: 10, english: "That happens.", arabic: "هذا يحدث."},
+            {id: 11, english: "You look great today.", arabic: "تبدو رائعاً اليوم."},
+            {id: 12, english: "You're in a bad mood.", arabic: "أنت في مزاج سيء."},
+            {id: 13, english: "I've really had a good time tonight.", arabic: "قضيت وقتاً رائعاً الليلة."},
+            {id: 14, english: "I think so.", arabic: "أعتقد ذلك."},
+            {id: 15, english: "Don't bother me.", arabic: "لا تزعجني."},
+            {id: 16, english: "That's enough.", arabic: "هذا يكفي."},
+            {id: 17, english: "I'm really busy.", arabic: "أنا مشغول جداً."},
+            {id: 18, english: "Can I call you back later?", arabic: "هل يمكنني الاتصال بك لاحقاً؟"},
+            {id: 19, english: "I can't follow you.", arabic: "لا أستطيع متابعتك."},
+            {id: 20, english: "We're all for it.", arabic: "نحن جميعاً موافقون."},
+            {id: 21, english: "What's going on?", arabic: "ما الذي يحدث؟"},
+            {id: 22, english: "You look like a million dollars.", arabic: "تبدو رائعاً للغاية."},
+            {id: 23, english: "Give me five more minutes please.", arabic: "أعطني خمس دقائق أخرى من فضلك."},
+            {id: 24, english: "I would like a cup of coffee, please.", arabic: "أود فنجان قهوة من فضلك."},
+            {id: 25, english: "Tell me.", arabic: "أخبرني."},
+            {id: 26, english: "I envy you very much.", arabic: "أنا أحسدك كثيراً."},
+            {id: 27, english: "Just wonderful.", arabic: "رائع للغاية."},
+            {id: 28, english: "The answer is zero.", arabic: "الإجابة هي صفر."},
+            {id: 29, english: "Believe it or not.", arabic: "صدق أو لا تصدق."},
+            {id: 30, english: "Who's driving?", arabic: "من يقود؟"},
+            {id: 31, english: "Give me a hand.", arabic: "ساعدني."},
+            {id: 32, english: "Me too.", arabic: "وأنا أيضاً."},
+            {id: 33, english: "My God.", arabic: "يا إلهي."},
+            {id: 34, english: "I have no choice.", arabic: "ليس لدي خيار."},
+            {id: 35, english: "What does she like?", arabic: "ماذا تحب؟"},
+            {id: 36, english: "How have you been?", arabic: "كيف كنت؟"},
+            {id: 37, english: "It's Sunday today.", arabic: "اليوم هو الأحد."},
+            {id: 38, english: "I'll be right there.", arabic: "سأكون هناك حالاً."},
+            {id: 39, english: "Have a good trip.", arabic: "رحلة سعيدة."},
+            {id: 40, english: "You know what I mean?", arabic: "هل تفهم ما أعنيه؟"},
+            {id: 41, english: "How was your day?", arabic: "كيف كان يومك؟"},
+            {id: 42, english: "Don't give me that.", arabic: "لا تعطيني ذلك."},
+            {id: 43, english: "Don't let me down.", arabic: "لا تخذلني."},
+            {id: 44, english: "It's time to go.", arabic: "حان الوقت للذهاب."},
+            {id: 45, english: "You're so smart.", arabic: "أنت ذكي جداً."},
+            {id: 46, english: "You've got a great personality.", arabic: "لديك شخصية رائعة."},
+            {id: 47, english: "Forget it.", arabic: "انس الأمر."},
+            {id: 48, english: "He lacks courage.", arabic: "يفتقر إلى الشجاعة."},
+            {id: 49, english: "You're very eloquent.", arabic: "أنت بليغ جداً."},
+            {id: 50, english: "What day is today?", arabic: "أي يوم هو اليوم؟"},
+            {id: 51, english: "I hope so.", arabic: "آمل ذلك."},
+            {id: 52, english: "I can't wait.", arabic: "لا أستطيع الانتظار."},
+            {id: 53, english: "I noticed that.", arabic: "لقد لاحظت ذلك."},
+            {id: 54, english: "I am having fun.", arabic: "أنا أستمتع."},
+            {id: 55, english: "He always talks big.", arabic: "هو دائماً يتفاخر."},
+            {id: 56, english: "Let me know.", arabic: "أعلمني."},
+            {id: 57, english: "Let go.", arabic: "دع الأمر."},
+            {id: 58, english: "I'll miss you.", arabic: "سأفتقدك."},
+            {id: 59, english: "I feel much better.", arabic: "أشعر بتحسن كبير."},
+            {id: 60, english: "I'm not myself.", arabic: "لستُ على طبيعتي."},
+            {id: 61, english: "I beg your pardon.", arabic: "أعذرني."},
+            {id: 62, english: "What have you been doing?", arabic: "ماذا كنت تفعل؟"},
+            {id: 63, english: "You can't miss it.", arabic: "لا يمكنك تفويته."},
+            {id: 64, english: "What a good deal.", arabic: "يا لها من صفقة رائعة."},
+            {id: 65, english: "It's easy.", arabic: "هذا سهل."},
+            {id: 66, english: "It's a fine day.", arabic: "إنه يوم جميل."},
+            {id: 67, english: "Everything tastes great.", arabic: "كل شيء لذيذ."},
+            {id: 68, english: "No problem.", arabic: "لا مشكلة."},
+            {id: 69, english: "The wall has ears.", arabic: "الجدران لها آذان."},
+            {id: 70, english: "Buy it.", arabic: "اشترِه."},
+            {id: 71, english: "It's about time.", arabic: "حان الوقت."},
+            {id: 72, english: "So what you are trying to say is...", arabic: "إذاً ما تحاول قوله هو..."},
+            {id: 73, english: "See you.", arabic: "أراك لاحقاً."},
+            {id: 74, english: "I am a football fan.", arabic: "أنا مشجع كرة قدم."},
+            {id: 75, english: "What time is it?", arabic: "كم الساعة؟"},
+            {id: 76, english: "Your wife is very charming.", arabic: "زوجتك ساحرة جداً."},
+            {id: 77, english: "I admire your work.", arabic: "أنا معجب بعملك."},
+            {id: 78, english: "Your hand feels cold.", arabic: "يدك باردة."},
+            {id: 79, english: "You owe me one.", arabic: "أنت مدين لي."},
+            {id: 80, english: "Are you kidding?", arabic: "هل تمزح؟"},
+            {id: 81, english: "Make up your mind.", arabic: "قرر."},
+            {id: 82, english: "I'll try.", arabic: "سأحاول."},
+            {id: 83, english: "Love me, love my dog.", arabic: "من أحبني أحب كلبي."},
+            {id: 84, english: "Not yet.", arabic: "ليس بعد."},
+            {id: 85, english: "Where are you going?", arabic: "إلى أين أنت ذاهب؟"},
+            {id: 86, english: "Are you sure?", arabic: "هل أنت متأكد؟"},
+            {id: 87, english: "He is ill in bed.", arabic: "هو مريض في السرير."},
+            {id: 88, english: "Do you want it?", arabic: "هل تريده؟"},
+            {id: 89, english: "I'm leaving.", arabic: "أنا مغادرة."},
+            {id: 90, english: "Is it far?", arabic: "هل هو بعيد؟"},
+            {id: 91, english: "I felt sort of ill.", arabic: "شعرت بأنني مريض نوعاً ما."},
+            {id: 92, english: "What did you say?", arabic: "ماذا قلت؟"},
+            {id: 93, english: "Don't do it.", arabic: "لا تفعل ذلك."},
+            {id: 94, english: "How are things at the office?", arabic: "كيف الأمور في المكتب؟"},
+            {id: 95, english: "After you.", arabic: "بعدك."},
+            {id: 96, english: "I know all about it.", arabic: "أعرف كل شيء عنه."},
+            {id: 97, english: "It sounds great.", arabic: "يبدو رائعاً."},
+            {id: 98, english: "Do me a favor?", arabic: "هل يمكنك أن تسدي لي معروفاً؟"},
+            {id: 99, english: "He can't take a joke.", arabic: "لا يستطيع تقبل المزاح."},
+            {id: 100, english: "Just wait and see.", arabic: "فقط انتظر وسترى."},
+            {id: 101, english: "What's new?", arabic: "ما الجديد؟"},
+            {id: 102, english: "I respect your work.", arabic: "أحترم عملك."},
+            {id: 103, english: "I'll be back soon.", arabic: "سأعود قريباً."},
+            {id: 104, english: "What are you in the mood for?", arabic: "ما الذي تشتهيه؟"},
+            {id: 105, english: "I don't know anybody.", arabic: "لا أعرف أحداً."},
+            {id: 106, english: "My treat.", arabic: "هذه ضيافتي."},
+            {id: 107, english: "Help yourself.", arabic: "تفضل (خدمة نفسك)."},
+            {id: 108, english: "Slow down.", arabic: "تمهّل."},
+            {id: 109, english: "Have fun.", arabic: "استمتع."},
+            {id: 110, english: "Speak louder, please.", arabic: "تحدث بصوت أعلى من فضلك."},
+            {id: 111, english: "I'm very pleased with your work.", arabic: "أنا سعيد جداً بعملك."},
+            {id: 112, english: "I'd like to see you again sometime.", arabic: "أود رؤيتك مرة أخرى."},
+            {id: 113, english: "This way.", arabic: "من هنا."},
+            {id: 114, english: "It's incredible.", arabic: "هذا لا يصدق."},
+            {id: 115, english: "I'm his fan.", arabic: "أنا معجبه به."},
+            {id: 116, english: "How are things at work?", arabic: "كيف الأمور في العمل؟"},
+            {id: 117, english: "Call me tomorrow.", arabic: "اتصل بي غداً."},
+            {id: 118, english: "I quit.", arabic: "أستقيل."},
+            {id: 119, english: "Maybe we can get together sometime.", arabic: "ربما يمكننا الالتقاء يوماً ما."},
+            {id: 120, english: "My mouth is watering.", arabic: "يسيل لعابي."},
+            {id: 121, english: "You look nice in that color.", arabic: "تبدو جميلاً بهذا اللون."},
+            {id: 122, english: "Have you been working out?", arabic: "هل كنت تتمرن؟"},
+            {id: 123, english: "See you tomorrow.", arabic: "أراك غداً."},
+            {id: 124, english: "Do I have to?", arabic: "هل يجب عليّ ذلك؟"},
+            {id: 125, english: "Never mind.", arabic: "لا تهتم."},
+            {id: 126, english: "I'm home.", arabic: "أنا في المنزل."},
+            {id: 127, english: "I'm single.", arabic: "أنا أعزب."},
+            {id: 128, english: "Let me out here.", arabic: "دعني أنزل هنا."},
+            {id: 129, english: "Don't trust to chance.", arabic: "لا تعتمد على الحظ."},
+            {id: 130, english: "You're crazy.", arabic: "أنت مجنون."},
+            {id: 131, english: "What about you?", arabic: "ماذا عنك؟"},
+            {id: 132, english: "Time is up.", arabic: "انتهى الوقت."},
+            {id: 133, english: "The food is delicious.", arabic: "الطعام لذيذ."},
+            {id: 134, english: "What's the date today?", arabic: "ما تاريخ اليوم؟"},
+            {id: 135, english: "Do you see him often?", arabic: "هل تراه غالباً؟"},
+            {id: 136, english: "Enjoy yourself.", arabic: "استمتع."},
+            {id: 137, english: "Have you finished?", arabic: "هل انتهيت؟"},
+            {id: 138, english: "You'll never believe what happened to me today at work.", arabic: "لن تصدق ما حدث لي اليوم في العمل."},
+            {id: 139, english: "Can you speak slowly?", arabic: "هل يمكنك التحدث ببطء؟"},
+            {id: 140, english: "There comes a bus.", arabic: "ها قد جاءت الحافلة."},
+            {id: 141, english: "There are too many people here.", arabic: "هناك الكثير من الناس هنا."},
+            {id: 142, english: "I won.", arabic: "لقد فزت."},
+            {id: 143, english: "He came by train.", arabic: "جاء بالقطار."},
+            {id: 144, english: "You are just in time.", arabic: "أنت في الموعد تماماً."},
+            {id: 145, english: "You have a good sense of humor.", arabic: "لديك حس فكاهة جيد."},
+            {id: 146, english: "May I take your message?", arabic: "هل يمكنني تسجيل رسالتك؟"},
+            {id: 147, english: "Did you miss the bus?", arabic: "هل فاتتك الحافلة؟"},
+            {id: 148, english: "Come on.", arabic: "هيا."},
+            {id: 149, english: "You set me up.", arabic: "نصبْتَ لي فخاً."},
+            {id: 150, english: "How are you recently?", arabic: "كيف حالك مؤخراً؟"},
+            {id: 151, english: "Be quiet.", arabic: "اصمت."},
+            {id: 152, english: "Where is he?", arabic: "أين هو؟"},
+            {id: 153, english: "They like each other.", arabic: "هم يحبون بعضهم."},
+            {id: 154, english: "You're welcome.", arabic: "على الرحب والسعة."},
+            {id: 155, english: "He doesn't have time.", arabic: "ليس لديه وقت."},
+            {id: 156, english: "It's different.", arabic: "هذا مختلف."},
+            {id: 157, english: "I want to speak with him.", arabic: "أريد التحدث معه."},
+            {id: 158, english: "It's the same thing.", arabic: "هذا نفس الشيء."},
+            {id: 159, english: "You're very professional.", arabic: "أنت محترف جداً."},
+            {id: 160, english: "To be careful.", arabic: "كن حذراً."},
+            {id: 161, english: "Don't fall for it.", arabic: "لا تنخدع به."},
+            {id: 162, english: "Who told you that?", arabic: "من أخبرك بذلك؟"},
+            {id: 163, english: "What should I do?", arabic: "ماذا يجب أن أفعل؟"},
+            {id: 164, english: "You two make a lovely couple.", arabic: "أنتما ثنائي رائع."},
+            {id: 165, english: "So far, so good.", arabic: "حتى الآن، الأمور جيدة."},
+            {id: 166, english: "She is my best friend.", arabic: "هي صديقتي المفضلة."},
+            {id: 167, english: "I've had it.", arabic: "لقد سئمت."},
+            {id: 168, english: "You look tired.", arabic: "تبدو متعباً."},
+            {id: 169, english: "Just read it for me.", arabic: "فقط اقرأه لي."},
+            {id: 170, english: "I speak English well.", arabic: "أتحدث الإنجليزية جيداً."},
+            {id: 171, english: "I doubt it.", arabic: "أشك في ذلك."},
+            {id: 172, english: "This house is my own.", arabic: "هذا المنزل ملكي."},
+            {id: 173, english: "Don't be so childish.", arabic: "لا تكن طفولياً هكذا."},
+            {id: 174, english: "Of course.", arabic: "بالطبع."},
+            {id: 175, english: "That's neat.", arabic: "هذا أنيق."},
+            {id: 176, english: "What do you think?", arabic: "ما رأيك؟"},
+            {id: 177, english: "It really takes time.", arabic: "هذا يحتاج وقتاً حقاً."},
+            {id: 178, english: "Have a nice day.", arabic: "أتمنى لك يوماً سعيداً."},
+            {id: 179, english: "Move out of my way.", arabic: "ابتعد عن طريقي."},
+            {id: 180, english: "I found it.", arabic: "وجدته."},
+            {id: 181, english: "You're really talented.", arabic: "أنت موهوب حقاً."},
+            {id: 182, english: "She is so smart.", arabic: "إنها ذكية جداً."},
+            {id: 183, english: "Wait for me.", arabic: "انتظرني."},
+            {id: 184, english: "Don't tell me that.", arabic: "لا تقل لي ذلك."},
+            {id: 185, english: "Guess what?", arabic: "خمّن ماذا؟"},
+            {id: 186, english: "Knowledge is power.", arabic: "المعرفة قوة."},
+            {id: 187, english: "Congratulations!", arabic: "مبروك!"},
+            {id: 188, english: "Time is money.", arabic: "الوقت من ذهب."},
+            {id: 189, english: "He owes my uncle money.", arabic: "هو مدين لعمي بالمال."},
+            {id: 190, english: "I knew it.", arabic: "كنت أعرف."},
+            {id: 191, english: "Are you coming with me?", arabic: "هل ستأتي معي؟"},
+            {id: 192, english: "Long time no see.", arabic: "لم أراك منذ وقت طويل."},
+            {id: 193, english: "I'm sorry.", arabic: "أنا آسف."},
+            {id: 194, english: "I'm used to it.", arabic: "أنا معتاد على ذلك."},
+            {id: 195, english: "I am crazy about her.", arabic: "أنا مجنون بها."},
+            {id: 196, english: "You always know the right thing to say.", arabic: "أنت دائماً تعرف ما يجب قوله."},
+            {id: 197, english: "Good job!", arabic: "عمل جيد!"},
+            {id: 198, english: "I'm busy.", arabic: "أنا مشغول."},
+            {id: 199, english: "What's up?", arabic: "ما الأخبار؟"},
+            {id: 200, english: "I'm on a diet.", arabic: "أنا على حمية."},
+            {id: 201, english: "I'm ready.", arabic: "أنا مستعد."},
+            {id: 202, english: "What a pity.", arabic: "يا للأسف."},
+            {id: 203, english: "It's funny.", arabic: "هذا مضحك."},
+            {id: 204, english: "I just made it.", arabic: "لقد نجحت للتو."},
+            {id: 205, english: "Easy come, easy go.", arabic: "ما يأتي بسهولة يذهب بسهولة."},
+            {id: 206, english: "Don't hog my girlfriend.", arabic: "لا تستحوذ على صديقتي."},
+            {id: 207, english: "Who's calling?", arabic: "من المتصل؟"},
+            {id: 208, english: "I see.", arabic: "فهمت."},
+            {id: 209, english: "You're impatient.", arabic: "أنت غير صبور."},
+            {id: 210, english: "I'll fix you up.", arabic: "سأرتب لك الأمر."},
+            {id: 211, english: "I'm in a hurry.", arabic: "أنا مستعجل."},
+            {id: 212, english: "You did a good job.", arabic: "لقد قمت بعمل جيد."},
+            {id: 213, english: "Too bad.", arabic: "سيء جداً."},
+            {id: 214, english: "Time is running out.", arabic: "الوقت ينفذ."},
+            {id: 215, english: "Don't exaggerate.", arabic: "لا تبالغ."},
+            {id: 216, english: "Who's kicking off?", arabic: "من يبدأ؟"},
+            {id: 217, english: "Could you run that by me again?", arabic: "هل يمكنك إعادة ذلك؟"},
+            {id: 218, english: "You look beautiful tonight.", arabic: "تبدين جميلة الليلة."},
+            {id: 219, english: "Don't be so modest.", arabic: "لا تكن متواضعاً جداً."},
+            {id: 220, english: "Think about it.", arabic: "فكر في الأمر."},
+            {id: 221, english: "How are things going?", arabic: "كيف تسير الأمور؟"},
+            {id: 222, english: "It's all right.", arabic: "كل شيء على ما يرام."},
+            {id: 223, english: "It is growing cool.", arabic: "الجو يبرد."},
+            {id: 224, english: "What happened to you?", arabic: "ماذا حدث لك؟"},
+            {id: 225, english: "Watch out.", arabic: "انتبه."},
+            {id: 226, english: "Take it easy.", arabic: "خذ الأمور ببساطة."},
+            {id: 227, english: "What terrible weather.", arabic: "يا له من طقس سيء."},
+            {id: 228, english: "So do I.", arabic: "وأنا أيضاً."},
+            {id: 229, english: "What an adorable baby.", arabic: "يا له من طفل رائع."},
+            {id: 230, english: "Nice going.", arabic: "عمل رائع."},
+            {id: 231, english: "It's against the law.", arabic: "هذا مخالف للقانون."},
+            {id: 232, english: "Bless you.", arabic: "بارك الله فيك (عند العطس)."},
+            {id: 233, english: "I don't think so.", arabic: "لا أعتقد ذلك."},
+            {id: 234, english: "It's a long story.", arabic: "هذه قصة طويلة."},
+            {id: 235, english: "Don't count on me.", arabic: "لا تعتمد علي."},
+            {id: 236, english: "No way.", arabic: "مستحيل."},
+            {id: 237, english: "You have a very successful business.", arabic: "لديك عمل ناجح جداً."},
+            {id: 238, english: "I'm fine.", arabic: "أنا بخير."},
+            {id: 239, english: "He can hardly speak.", arabic: "بالكاد يستطيع الكلام."},
+            {id: 240, english: "Thank you very much.", arabic: "شكراً جزيلاً."},
+            {id: 241, english: "We're too.", arabic: "نحن أيضاً."},
+            {id: 242, english: "Thank you for your time.", arabic: "شكراً على وقتك."},
+            {id: 243, english: "Goodbye.", arabic: "مع السلامة."},
+            {id: 244, english: "What's on the schedule for today?", arabic: "ما المخطط لليوم؟"},
+            {id: 245, english: "You have my word.", arabic: "لدي كلمتي."},
+            {id: 246, english: "Believe me.", arabic: "صدقني."},
+            {id: 247, english: "It's your turn.", arabic: "هذا دورك."},
+            {id: 248, english: "Show me.", arabic: "أرني."},
+            {id: 249, english: "It's not difficult.", arabic: "هذا ليس صعباً."},
+            {id: 250, english: "How's everything?", arabic: "كيف كل شيء؟"},
+            {id: 251, english: "Hold on.", arabic: "انتظر."},
+            {id: 252, english: "Don't tug the shower.", arabic: "لا تسحب الدش."},
+            {id: 253, english: "I've gotta catch the bus.", arabic: "يجب أن ألحق الحافلة."},
+            {id: 254, english: "Take care.", arabic: "اعتني بنفسك."},
+            {id: 255, english: "I agree.", arabic: "أنا موافق."},
+            {id: 256, english: "That's a good idea.", arabic: "هذه فكرة جيدة."},
+            {id: 257, english: "That's all.", arabic: "هذا كل شيء."},
+            {id: 258, english: "It's impossible.", arabic: "هذا مستحيل."},
+            {id: 259, english: "You surprise me.", arabic: "أنت تفاجئني."},
+            {id: 260, english: "That's right.", arabic: "هذا صحيح."},
+            {id: 261, english: "I'm on your side.", arabic: "أنا في صفك."},
+            {id: 262, english: "Your Spanish is really surprising.", arabic: "إجادتك للإسبانية مفاجئة حقاً."},
+            {id: 263, english: "Feel better?", arabic: "هل تشعر بتحسن؟"},
+            {id: 264, english: "Clothes make the man.", arabic: "الثياب تصنع الرجل."},
+            {id: 265, english: "Anything else?", arabic: "أي شيء آخر؟"},
+            {id: 266, english: "Don't lose your head.", arabic: "لا تفقد أعصابك."},
+            {id: 267, english: "You asked for it.", arabic: "أنت من طلب هذا."},
+            {id: 268, english: "This boy has no job.", arabic: "هذا الولد لا يملك عملاً."},
+            {id: 269, english: "Don't worry.", arabic: "لا تقلق."},
+            {id: 270, english: "Go right ahead.", arabic: "تفضل مباشرة."},
+            {id: 271, english: "Don't hog the bathroom.", arabic: "لا تحتكر الحمام."},
+            {id: 272, english: "She had a bad cold.", arabic: "كانت تعاني من نزلة برد شديدة."},
+            {id: 273, english: "You need to work out.", arabic: "أنت بحاجة للتمرين."},
+            {id: 274, english: "Be careful.", arabic: "كن حذراً."},
+            {id: 275, english: "Any day will do.", arabic: "أي يوم سيناسب."},
+            {id: 276, english: "Hi.", arabic: "مرحبا."},
+            {id: 277, english: "What's up, buddy?", arabic: "ما الأخبار يا صديقي؟"},
+            {id: 278, english: "I don't mean it.", arabic: "لا أقصد ذلك."},
+            {id: 279, english: "He is a smart boy.", arabic: "إنه ولد ذكي."},
+            {id: 280, english: "If you are not busy tonight, would you like to go out with me?", arabic: "إذا لم تكن مشغولاً الليلة، هل ترغب في الخروج معي؟"},
+            {id: 281, english: "He won an election.", arabic: "فاز في الانتخابات."},
+            {id: 282, english: "It smells good.", arabic: "الرائحة جميلة."},
+            {id: 283, english: "Here you are.", arabic: "ها أنت ذا."},
+            {id: 284, english: "Relax.", arabic: "استرخ."},
+            {id: 285, english: "No one knows.", arabic: "لا أحد يعرف."},
+            {id: 286, english: "It's not worth it.", arabic: "هذا لا يستحق."},
+            {id: 287, english: "I am wasting my time.", arabic: "أنا أضيع وقتي."},
+            {id: 288, english: "I promise.", arabic: "أعدك."},
+            {id: 289, english: "I like ice cream.", arabic: "أحب الآيس كريم."},
+            {id: 290, english: "I don't like it.", arabic: "لا أحبه."},
+            {id: 291, english: "Do you see it?", arabic: "هل تراه؟"},
+            {id: 292, english: "I decline.", arabic: "أرفض."},
+            {id: 293, english: "Yes, I suppose so.", arabic: "نعم، أظن ذلك."},
+            {id: 294, english: "I don't have time.", arabic: "ليس لدي وقت."},
+            {id: 295, english: "Let me see.", arabic: "دعني أرى."},
+            {id: 296, english: "Keep it up.", arabic: "استمر على هذا النحو."},
+            {id: 297, english: "I'll try my best.", arabic: "سأبذل قصارى جهدي."},
+            {id: 298, english: "Count me on.", arabic: "اعتمد علي."},
+            {id: 299, english: "I love you.", arabic: "أحبك."},
+            {id: 300, english: "He is not in.", arabic: "هو غير موجود."},
+            {id: 301, english: "It's obvious.", arabic: "هذا واضح."},
+            {id: 302, english: "It's near here.", arabic: "إنه قريب من هنا."},
+            {id: 303, english: "How are things at school?", arabic: "كيف الأمور في المدرسة؟"},
+            {id: 304, english: "How long are you staying?", arabic: "كم المدة التي ستقضيها؟"},
+            {id: 305, english: "I'll see you at 6.", arabic: "سأراك عند السادسة."},
+            {id: 306, english: "No pain, no gain.", arabic: "لا نجاح بدون تعب."},
+            {id: 307, english: "You're lying.", arabic: "أنت تكذب."},
+            {id: 308, english: "Your son is so cute.", arabic: "ابنك لطيف جداً."},
+            {id: 309, english: "As soon as possible.", arabic: "في أقرب وقت ممكن."},
+            {id: 310, english: "It's not bad.", arabic: "هذا ليس سيئاً."},
+            {id: 311, english: "It seems all right.", arabic: "يبدو جيداً."},
+            {id: 312, english: "So long.", arabic: "إلى اللقاء."},
+            {id: 313, english: "I can't help it.", arabic: "لا أستطيع منع ذلك."},
+            {id: 314, english: "That's all I need.", arabic: "هذا كل ما أحتاجه."},
+            {id: 315, english: "Allow me.", arabic: "اسمح لي."},
+            {id: 316, english: "Do you mean it?", arabic: "هل تقصد ذلك؟"},
+            {id: 317, english: "You did right.", arabic: "لقد تصرفت بشكل صحيح."},
+            {id: 318, english: "Don't move.", arabic: "لا تتحرك."},
+            {id: 319, english: "It's good.", arabic: "هذا جيد."},
+            {id: 320, english: "I love this game.", arabic: "أحب هذه اللعبة."},
+            {id: 321, english: "What do I owe you?", arabic: "كم أدين لك؟"},
+            {id: 322, english: "Is it yours?", arabic: "هل هذا ملكك؟"},
+            {id: 323, english: "I need to get back in shape.", arabic: "أحتاج أن أستعيد لياقتي."},
+            {id: 324, english: "Well.", arabic: "حسناً."},
+            {id: 325, english: "It depends.", arabic: "هذا يعتمد."},
+            {id: 326, english: "Shut up.", arabic: "اصمت."},
+            {id: 327, english: "I am hungry.", arabic: "أنا جائع."},
+            {id: 328, english: "How did you sleep?", arabic: "كيف نمت؟"},
+            {id: 329, english: "If only I could fly.", arabic: "لو أستطيع الطيران."},
+            {id: 330, english: "Keep in touch.", arabic: "ابق على اتصال."},
+            {id: 331, english: "Come with me.", arabic: "تعال معي."},
+            {id: 332, english: "I have a good idea.", arabic: "لدي فكرة جيدة."},
+            {id: 333, english: "I'll see to it.", arabic: "سأهتم بالأمر."},
+            {id: 334, english: "I'm bored.", arabic: "أشعر بالملل."},
+            {id: 335, english: "I will treat you.", arabic: "سأدعوك."},
+            {id: 336, english: "I want to go to...", arabic: "أريد الذهاب إلى..."},
+            {id: 337, english: "It doesn't matter.", arabic: "لا يهم."},
+            {id: 338, english: "He is just a child.", arabic: "هو مجرد طفل."},
+            {id: 339, english: "Are you doing anything tonight?", arabic: "هل لديك أي خطط الليلة؟"},
+            {id: 340, english: "I've got it.", arabic: "فهمت."},
+            {id: 341, english: "It's going too far.", arabic: "هذا يذهب بعيداً."},
+            {id: 342, english: "You have a good taste.", arabic: "لديك ذوق جيد."},
+            {id: 343, english: "Fasten your seat belt.", arabic: "اربط حزام الأمان."},
+            {id: 344, english: "I have no idea.", arabic: "ليس لدي فكرة."},
+            {id: 345, english: "Any messages for me?", arabic: "هل هناك أي رسائل لي؟"},
+            {id: 346, english: "Your company is very impressive.", arabic: "شركتك مثيرة للإعجاب."},
+            {id: 347, english: "Do you want something?", arabic: "هل تريد شيئاً؟"},
+            {id: 348, english: "Get out of there.", arabic: "اخرج من هناك."},
+            {id: 349, english: "I can do it.", arabic: "يمكنني فعل ذلك."},
+            {id: 350, english: "What's your trouble?", arabic: "ما مشكلتك؟"}
+        ];
+        
+        const successMessages = [
+            "ممتاز!", "عمل رائع!", "أحسنت!", "إجابة صحيحة!", 
+            "مذهل! استمر هكذا.", "أنت تتعلم بسرعة!", "هذا صحيح تمامًا!",
+            "أنت على الطريق الصحيح!", "مجهود رائع!"
+        ];
+
+        // Global state
+        let categories = {};
+        let activeCategory = '';
+        let globalStats = {
+            totalSentences: 0,
+            completedSentences: 0,
+            totalAttempts: 0,
+            totalErrors: 0
+        };
+        let cardStates = {};
+        
+        // DOM Elements
+        const cardsContainer = document.getElementById('cardsContainer');
+        const addSentenceForm = document.getElementById('addSentenceForm');
+        const totalSentencesEl = document.getElementById('totalSentences');
+        const completedSentencesEl = document.getElementById('completedSentences');
+        const totalAttemptsEl = document.getElementById('totalAttempts');
+        const totalErrorsEl = document.getElementById('totalErrors');
+        const categoriesTabsContainer = document.getElementById('categoriesTabs');
+        const sentenceCategorySelect = document.getElementById('sentenceCategory');
+        const newCategoryNameInput = document.getElementById('newCategoryName');
+        const addCategoryBtn = document.getElementById('addCategoryBtn');
+
+
+        // --- Data Persistence ---
+        function saveData() {
+            localStorage.setItem('categories', JSON.stringify(categories));
+            localStorage.setItem('cardStates', JSON.stringify(cardStates));
+            localStorage.setItem('globalStats', JSON.stringify(globalStats));
+            localStorage.setItem('activeCategory', activeCategory);
+        }
+
+        function loadData() {
+            const savedCategories = localStorage.getItem('categories');
+            const savedCardStates = localStorage.getItem('cardStates');
+            const savedGlobalStats = localStorage.getItem('globalStats');
+            const savedActiveCategory = localStorage.getItem('activeCategory');
+            const legacySentences = localStorage.getItem('sentences');
+
+            if (savedCategories) {
+                categories = JSON.parse(savedCategories);
+            } else if (legacySentences) {
+                // Migrate from old format
+                const oldSentences = JSON.parse(legacySentences);
+                categories = { 'جمل عامة وعشوائية': oldSentences };
+                localStorage.removeItem('sentences');
+            } else {
+                // First time user, or cleared data
+                categories = { 'جمل عامة وعشوائية': initialSentences };
+            }
+
+            if (savedCardStates) cardStates = JSON.parse(savedCardStates);
+            if (savedGlobalStats) globalStats = JSON.parse(savedGlobalStats);
+
+            const categoryKeys = Object.keys(categories);
+            if (savedActiveCategory && categoryKeys.includes(savedActiveCategory)) {
+                activeCategory = savedActiveCategory;
+            } else {
+                activeCategory = categoryKeys.length > 0 ? categoryKeys[0] : '';
+            }
+            
+            recalculateGlobalStats();
+        }
+
+        // --- Stats and UI Updates ---
+        function recalculateGlobalStats() {
+            globalStats.totalSentences = Object.values(categories).reduce((sum, arr) => sum + arr.length, 0);
+            globalStats.completedSentences = Object.values(cardStates).filter(state => state.isCompleted).length;
+            if (!globalStats.totalErrors) globalStats.totalErrors = 0;
+            if (!globalStats.totalAttempts) globalStats.totalAttempts = 0;
+            updateStatsUI();
+        }
+        
+        function updateStatsUI() {
+            totalSentencesEl.textContent = globalStats.totalSentences;
+            completedSentencesEl.textContent = globalStats.completedSentences;
+            totalAttemptsEl.textContent = globalStats.totalAttempts;
+            totalErrorsEl.textContent = globalStats.totalErrors;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        // --- Rendering ---
+        function renderApp() {
+            renderCategoryTabs();
+            renderCardsForActiveCategory();
+            updateCategoryDropdown();
+            updateStatsUI();
+        }
+
+        function renderCategoryTabs() {
+            categoriesTabsContainer.innerHTML = '';
+            const categoryNames = Object.keys(categories);
+            if (categoryNames.length === 0) return;
+
+            categoryNames.forEach(name => {
+                const tab = document.createElement('button');
+                tab.className = 'category-tab';
+                tab.textContent = name;
+                tab.dataset.category = name;
+                if (name === activeCategory) {
+                    tab.classList.add('active');
+                }
+                tab.addEventListener('click', () => {
+                    activeCategory = name;
+                    renderApp();
+                });
+                categoriesTabsContainer.appendChild(tab);
+            });
+        }
+        
+        function renderCardsForActiveCategory() {
+            cardsContainer.innerHTML = '';
+            const sentences = categories[activeCategory] || [];
+            
+            if(sentences.length === 0) {
+                 cardsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <h3>لا توجد جمل في هذا القسم بعد.</h3>
+                        <p>يمكنك إضافة جمل جديدة باستخدام النموذج أعلاه!</p>
+                    </div>`;
+                return;
+            }
+
+            sentences.forEach((sentence, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'sentence-card';
+                cardEl.dataset.id = sentence.id;
+                
+                const cardState = cardStates[sentence.id] || {
+                    isFlipped: false, isCompleted: false, media: {}, correctAttempts: 0, errorsCount: 0
+                };
+                cardStates[sentence.id] = cardState;
+
+                if (cardState.isFlipped) cardEl.classList.add('flipped');
+                if (cardState.isCompleted) cardEl.classList.add('flipped');
+
+                cardEl.innerHTML = `
+                    <span class="card-number">${index + 1}</span>
+                    <div class="card-actions">
+                        <button class="delete-btn" title="حذف الجملة">🗑️</button>
+                        <button class="flip-btn" title="قلب البطاقة">🔁</button>
+                    </div>
+                    <div class="card-front">
+                        <p class="arabic-text">${sentence.arabic}</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="english-text">${sentence.english}</p>
+                        
+                        <div class="media-section">
+                            <div class="media-group" id="audio-group-${sentence.id}">
+                                <div class="player-wrapper">
+                                    ${cardState.media.audio ? `<audio id="audio-${sentence.id}" class="audio-player" controls src="${cardState.media.audio}"></audio>` : '<div class="player-placeholder">لا يوجد ملف صوتي</div>'}
+                                </div>
+                                <div class="media-controls-stack">
+                                    <label for="audioInput-${sentence.id}" class="control-btn file-label upload-label" title="رفع ملف صوتي">🔊</label>
+                                    <input type="file" id="audioInput-${sentence.id}" class="file-input" accept="audio/*">
+                                    <button class="control-btn repeat-btn" data-type="audio" title="تكرار الصوت">🔁</button>
+                                </div>
+                            </div>
+
+                            <div class="media-group" id="video-group-${sentence.id}">
+                                <div class="player-wrapper">
+                                    ${cardState.media.video ? `<video id="video-${sentence.id}" class="video-player" controls src="${cardState.media.video}"></video>` : '<div class="player-placeholder">لا يوجد ملف فيديو</div>'}
+                                </div>
+                                <div class="media-controls-stack">
+                                    <label for="videoInput-${sentence.id}" class="control-btn file-label upload-label" title="رفع ملف فيديو">🎬</label>
+                                    <input type="file" id="videoInput-${sentence.id}" class="file-input" accept="video/*">
+                                    <button class="control-btn repeat-btn" data-type="video" title="تكرار الفيديو">🔁</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="writing-exercise">
+                            <h3>تمرين الكتابة ✍️</h3>
+                            <p class="exercise-sentence">اكتب الجملة بالإنجليزية:</p>
+                            <input type="text" class="writing-input" placeholder="اكتب هنا...">
+                            <button class="check-btn">تحقق</button>
+                            <div class="attempts-info">
+                                <span class="correct-attempts-text">خمسون محاولة صحيحة</span>: <span class="correct-attempts-count">${cardState.correctAttempts}</span> / 50 <br>
+                                الأخطاء: <span class="errors-count">${cardState.errorsCount}</span>
+                            </div>
+                            <div class="message" id="message-${sentence.id}"></div>
+                        </div>
+                    </div>
+                `;
+                cardsContainer.appendChild(cardEl);
+            });
+        }
+        
+        function updateCategoryDropdown() {
+            sentenceCategorySelect.innerHTML = '';
+            Object.keys(categories).forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                sentenceCategorySelect.appendChild(option);
+            });
+            sentenceCategorySelect.value = activeCategory;
+        }
+
+        // --- Event Handlers ---
+        addCategoryBtn.addEventListener('click', () => {
+            const newName = newCategoryNameInput.value.trim();
+            if (newName && !categories[newName]) {
+                categories[newName] = [];
+                activeCategory = newName;
+                newCategoryNameInput.value = '';
+                showToast(`تم إنشاء قسم "${newName}" بنجاح!`, 'success');
+                renderApp();
+            } else if (categories[newName]) {
+                showToast('هذا القسم موجود بالفعل.', 'warning');
+            } else {
+                showToast('يرجى إدخال اسم قسم صالح.', 'error');
+            }
+        });
+
+        addSentenceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const english = document.getElementById('newEnglish').value.trim();
+            const arabic = document.getElementById('newArabic').value.trim();
+            const selectedCategory = sentenceCategorySelect.value;
+
+            if (english && arabic && selectedCategory) {
+                const allIds = Object.values(categories).flat().map(s => s.id);
+                const newId = allIds.length > 0 ? Math.max(...allIds) + 1 : 1;
+                
+                const newSentence = { id: newId, english, arabic };
+                categories[selectedCategory].push(newSentence);
+                cardStates[newId] = { isFlipped: false, isCompleted: false, media: {}, correctAttempts: 0, errorsCount: 0 };
+                
+                showToast('الجملة أضيفت بنجاح! 🎉', 'success');
+                addSentenceForm.reset();
+                sentenceCategorySelect.value = selectedCategory; // Keep category selected
+                
+                recalculateGlobalStats();
+                if (activeCategory === selectedCategory) {
+                    renderCardsForActiveCategory();
+                }
+            } else {
+                showToast('يرجى ملء جميع الحقول واختيار قسم.', 'error');
+            }
+        });
+
+        cardsContainer.addEventListener('click', (e) => {
+            const cardEl = e.target.closest('.sentence-card');
+            if (!cardEl) return;
+            const cardId = parseInt(cardEl.dataset.id);
+            const cardState = cardStates[cardId];
+            const sentence = (categories[activeCategory] || []).find(s => s.id === cardId);
+
+            if (e.target.classList.contains('delete-btn')) {
+                if (confirm('هل أنت متأكد من حذف هذه الجملة؟')) {
+                    const sentenceIndex = categories[activeCategory].findIndex(s => s.id === cardId);
+                    if (sentenceIndex > -1) {
+                        categories[activeCategory].splice(sentenceIndex, 1);
+                        delete cardStates[cardId];
+                        recalculateGlobalStats();
+                        renderCardsForActiveCategory();
+                        showToast('تم حذف الجملة.', 'success');
+                    }
+                }
+            } else if (e.target.classList.contains('flip-btn')) {
+                cardState.isFlipped = !cardState.isFlipped;
+                cardEl.classList.toggle('flipped', cardState.isFlipped);
+            } else if (e.target.classList.contains('check-btn')) {
+                const input = cardEl.querySelector('.writing-input');
+                const messageEl = cardEl.querySelector('.message');
+                const userText = input.value.trim().toLowerCase();
+                const correctText = sentence.english.toLowerCase();
+                const punctuationRegex = /[.?\'!,]/g;
+                const cleanUserText = userText.replace(punctuationRegex, '');
+                const cleanCorrectText = correctText.replace(punctuationRegex, '');
+
+                globalStats.totalAttempts++;
+                if (cleanUserText === cleanCorrectText) {
+                    cardState.correctAttempts++;
+                    const randomMessage = successMessages[Math.floor(Math.random() * successMessages.length)];
+                    messageEl.className = 'message success-message';
+                    messageEl.textContent = randomMessage;
+                    input.value = ''; // Clear input on success
+                    cardEl.classList.add('pulse');
+                    if (cardState.correctAttempts >= 50 && !cardState.isCompleted) {
+                        cardState.isCompleted = true;
+                        recalculateGlobalStats();
+                        showToast('تهانينا! لقد أكملت هذه الجملة! 🏆', 'success');
+                    }
+                } else {
+                    cardState.errorsCount++;
+                    globalStats.totalErrors++;
+                    messageEl.className = 'message error-message';
+                    messageEl.textContent = 'خطأ. حاول مرة أخرى.';
+                }
+                
+                cardEl.querySelector('.correct-attempts-count').textContent = cardState.correctAttempts;
+                cardEl.querySelector('.errors-count').textContent = cardState.errorsCount;
+                updateStatsUI();
+                cardEl.addEventListener('animationend', () => cardEl.classList.remove('pulse'), { once: true });
+            } else if (e.target.classList.contains('repeat-btn')) {
+                const button = e.target;
+                const mediaType = button.dataset.type;
+                const mediaEl = cardEl.querySelector(`#${mediaType}-${cardId}`);
+
+                if (mediaEl) {
+                    mediaEl.loop = !mediaEl.loop;
+                    button.classList.toggle('playing', mediaEl.loop);
+
+                    if (mediaEl.loop) {
+                        button.innerHTML = '⏹️';
+                        button.title = 'إيقاف التكرار';
+                        if (mediaEl.paused) {
+                            mediaEl.play();
+                        }
+                    } else {
+                        button.innerHTML = '🔁';
+                        button.title = `تكرار ال${mediaType === 'audio' ? 'صوت' : 'فيديو'}`;
+                    }
+                } else {
+                    showToast(`يرجى رفع ملف ${mediaType === 'audio' ? 'صوت' : 'فيديو'} أولاً.`, 'warning');
+                }
+            }
+        });
+        
+        cardsContainer.addEventListener('change', (e) => {
+            const input = e.target;
+            if (input.type === 'file' && input.classList.contains('file-input')) {
+                const cardEl = input.closest('.sentence-card');
+                const cardId = parseInt(cardEl.dataset.id);
+                const file = input.files[0];
+                
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const fileUrl = event.target.result;
+                        const cardState = cardStates[cardId];
+                        
+                        let mediaType, playerWrapper;
+                        if (file.type.startsWith('audio/')) {
+                            mediaType = 'audio';
+                            cardState.media.audio = fileUrl;
+                            playerWrapper = cardEl.querySelector(`#audio-group-${cardId} .player-wrapper`);
+                        } else if (file.type.startsWith('video/')) {
+                            mediaType = 'video';
+                            cardState.media.video = fileUrl;
+                            playerWrapper = cardEl.querySelector(`#video-group-${cardId} .player-wrapper`);
+                        }
+
+                        if (mediaType && playerWrapper) {
+                            playerWrapper.innerHTML = ''; // Clear placeholder
+                            const mediaEl = document.createElement(mediaType);
+                            mediaEl.id = `${mediaType}-${cardId}`;
+                            mediaEl.className = `${mediaType}-player`;
+                            mediaEl.controls = true;
+                            mediaEl.src = fileUrl;
+                            playerWrapper.appendChild(mediaEl);
+                            showToast(`تم رفع ${mediaType === 'audio' ? 'الصوت' : 'الفيديو'} بنجاح!`, 'success');
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        });
+        
+        cardsContainer.addEventListener('focusin', (e) => {
+            if (e.target.classList.contains('writing-input')) {
+                const cardEl = e.target.closest('.sentence-card');
+                if (cardEl) {
+                    const englishTextEl = cardEl.querySelector('.english-text');
+                    if (englishTextEl) {
+                        englishTextEl.style.visibility = 'hidden';
+                    }
+                }
+            }
+        });
+
+        cardsContainer.addEventListener('focusout', (e) => {
+            if (e.target.classList.contains('writing-input')) {
+                const cardEl = e.target.closest('.sentence-card');
+                if (cardEl) {
+                    const englishTextEl = cardEl.querySelector('.english-text');
+                    if (englishTextEl) {
+                        englishTextEl.style.visibility = 'visible';
+                    }
+                }
+            }
+        });
+
+
+        // --- App Initialization ---
+        function initApp() {
+            loadData();
+            renderApp();
+            setTimeout(() => {
+                showToast('🎉 مرحباً بك! تم تحديث التطبيق بنظام الأقسام.', 'success');
+            }, 1000);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.altKey && e.key === 'r') {
+                if (confirm('هل أنت متأكد من إعادة تعيين جميع البيانات؟')) {
+                    localStorage.clear();
+                    location.reload();
+                }
+            }
+        });
+
+        window.addEventListener('beforeunload', saveData);
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
